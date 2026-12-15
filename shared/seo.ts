@@ -1,5 +1,6 @@
 export const siteOrigin = "https://presentedealegria.app";
 export const publicPath = (path: string) => (path === "/" ? "/" : path + "/");
+export const supportEmail = "suporte@presentedealegria.app";
 export const publicPages = [
   {
     path: "/",
@@ -42,6 +43,27 @@ export const publicPages = [
     heading: "Presente de Alegria no seu celular",
     description:
       "Adicione o aplicativo Presente de Alegria à tela inicial do iPhone ou Android. Acompanhe eventos, notícias e campanhas sem precisar de uma loja de apps.",
+  },
+  {
+    path: "/support",
+    title: "Suporte e contato | Presente de Alegria",
+    heading: "Como podemos ajudar?",
+    description:
+      "Tire dúvidas sobre acesso e instalação ou fale com a equipe do Presente de Alegria.",
+  },
+  {
+    path: "/privacy",
+    title: "Privacidade | Presente de Alegria",
+    heading: "Seus dados, com cuidado.",
+    description:
+      "Saiba como o aplicativo usa as informações das visitas e quem pode acessar os relatórios da ONG.",
+  },
+  {
+    path: "/delete-account",
+    title: "Exclusão de conta | Presente de Alegria",
+    heading: "Solicitar exclusão de conta",
+    description:
+      "Consulte as orientações para solicitar a exclusão da sua conta no aplicativo do Presente de Alegria.",
   },
 ];
 export const websiteSchema = {

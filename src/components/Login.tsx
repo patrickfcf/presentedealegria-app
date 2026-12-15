@@ -129,7 +129,8 @@ export function Login() {
         </div>
       )}
       <p className="small muted">
-        Acesso exclusivo para pessoas cadastradas no Presente de Alegria.
+        Acesso exclusivo para pessoas cadastradas no Presente de Alegria.{" "}
+        <a href="/support/">Preciso de ajuda para entrar</a>
       </p>
     </section>
   );

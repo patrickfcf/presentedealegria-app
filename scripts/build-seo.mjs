@@ -4,6 +4,7 @@ import {
   publicPages,
   publicPath,
   siteOrigin,
+  supportEmail,
   websiteSchema,
 } from "../shared/seo.ts";
 const escape = (value) =>
@@ -46,7 +47,7 @@ for (const page of publicPages) {
   );
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"><main><img src="/logo.png" width="157" alt="Presente de Alegria" /><h1>${escape(page.heading)}</h1><p>${escape(page.description)}</p><nav aria-label="Páginas públicas">${links}</nav><p><a href="https://presentedealegria.org.br/voluntario/">Quero ser voluntário</a> · <a href="/#/minha-celula">Minha célula</a></p><noscript>Ative o JavaScript para consultar as publicações atualizadas e usar o aplicativo.</noscript></main></div>`,
+    `<div id="root"><main><img src="/logo.png" width="157" alt="Presente de Alegria" /><h1>${escape(page.heading)}</h1><p>${escape(page.description)}</p>${["/support", "/delete-account"].includes(page.path) ? `<p><a href="mailto:${supportEmail}">${supportEmail}</a></p>` : ""}<nav aria-label="Páginas públicas">${links}</nav><p><a href="https://presentedealegria.org.br/voluntario/">Quero ser voluntário</a> · <a href="/#/minha-celula">Minha célula</a></p><noscript>Ative o JavaScript para consultar as publicações atualizadas e usar o aplicativo.</noscript></main></div>`,
   );
   await mkdir("dist" + page.path, { recursive: true });
   await writeFile("dist" + page.path + "/index.html", html);
