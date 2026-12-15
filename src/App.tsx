@@ -23,7 +23,8 @@ import { EventsFeed, NewsFeed } from "./components/Feed";
 import { PublicFeed } from "./components/PublicFeed";
 import "./App.css";
 import { Landing } from "./components/Landing";
-import { publicPages, publicPath } from "../shared/seo";
+import { Support } from "./components/Support";
+import { publicPages, publicPath, supportEmail } from "../shared/seo";
 const ReportForm = lazy(() =>
   import("./components/ReportForm").then((m) => ({ default: m.ReportForm })),
 );
@@ -48,6 +49,7 @@ const Publications = lazy(() =>
 const Install = lazy(() =>
   import("./components/Install").then((m) => ({ default: m.Install })),
 );
+const currentYear = new Date().getFullYear();
 const EMPTY = {
   cells: [] as Cell[],
   institutions: [] as Institution[],
@@ -293,7 +295,9 @@ export default function App() {
       </>
     );
   else if (route === "/instalar") content = <Install />;
-  else if (route === "/privacidade")
+  else if (route === "/support" || route === "/contact") content = <Support />;
+  else if (route === "/delete-account") content = <Support deletion />;
+  else if (route === "/privacidade" || route === "/privacy")
     content = (
       <>
         <h1>Seus dados, com cuidado.</h1>
@@ -323,6 +327,13 @@ export default function App() {
             Para corrigir informações, tratar de acesso ou solicitar esclarecimentos
             sobre retenção e privacidade, procure a liderança de segmento do Presente
             de Alegria pelos canais habituais da ONG.
+          </p>
+          <p>
+            Para receber ajuda com o aplicativo, escreva para{" "}
+            <a style={{ overflowWrap: "anywhere" }} href={`mailto:${supportEmail}`}>
+              {supportEmail}
+            </a>{" "}
+            ou <a href="/delete-account/">solicite a exclusão da conta</a>.
           </p>
         </div>
       </>
@@ -505,6 +516,14 @@ export default function App() {
           <img src="/logo.png" alt="Presente de Alegria" />
         </button>
         <div className="header-right">
+          <a
+            className="header-support"
+            href="/support/"
+            target={route === "/relatorios/novo" ? "_blank" : undefined}
+            rel="noopener"
+          >
+            Suporte
+          </a>
           {profile && (
             <span className="avatar" aria-label={profile.display_name}>
               {profile.display_name.slice(0, 1)}
@@ -537,12 +556,15 @@ export default function App() {
       </main>
       <footer>
         <span>
-          Feito para quem espalha alegria <span className="heart">♥</span>
+          © {currentYear} Presente de Alegria · Feito para quem espalha alegria{" "}
+          <span className="heart">♥</span>
         </span>
         <div>
           <a href="/sobre/">Sobre o Presente</a>
           <a href="/instalar/">Instalar aplicativo</a>
-          <a href="/#/privacidade">Privacidade</a>
+          <a href="/support/">Suporte e contato</a>
+          <a href="/privacy/">Privacidade</a>
+          <a href="/delete-account/">Excluir conta</a>
           <a href="/#/admin">Área da liderança de segmento</a>
         </div>
       </footer>

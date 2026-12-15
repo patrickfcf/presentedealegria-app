@@ -1183,3 +1183,76 @@ dialog::backdrop {
   border-radius: 8px;
   padding: 6px;
 }
+
+.header-support,
+.support-home,
+.support-address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.header-support {
+  font-size: 14px;
+}
+.support-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 14px 0;
+}
+.support-address a {
+  display: inline-block;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.support-address button {
+  font-size: 14px;
+  padding: 9px 15px;
+  min-height: 44px;
+}
+.support [role="status"]:empty {
+  margin: 0;
+}
+.support details {
+  border-bottom: 1px solid var(--border);
+}
+.support summary {
+  padding: 16px 0;
+  cursor: pointer;
+  font-weight: 650;
+}
+.support-home {
+  margin-top: 24px;
+}
+footer > div {
+  gap: 0 18px;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  .app-header {
+    gap: 8px;
+  }
+  .header-right .avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .app-header:has(.avatar) .brand-button img {
+    width: clamp(102px, 32vw, 132px);
+  }
+  .support-address {
+    flex-direction: column;
+    text-align: center;
+  }
+  .support .card {
+    padding: 18px 14px;
+  }
+}

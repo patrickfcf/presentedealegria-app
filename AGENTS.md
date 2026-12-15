@@ -43,3 +43,7 @@ Preserve o logo e as cores oficiais; não redesenhe a marca por iniciativa próp
 Toda nova alteração usa branch e PR para `main`; nunca publicar diretamente na principal. Use commits focados, aguarde `verify`, resolva comentários e mantenha o PR pronto para revisão. Não fazer merge sem autorização do responsável nem enfraquecer proteções.
 
 Leia `documents.md`, `architecture.md`, `design.md` e `tests.md` conforme o escopo. Execute `npm run format` e `npm run check`. Para permissões/migrations, execute o banco descartável documentado em `tests.md`. Não use segredos de produção em CI/forks. Não adicione agentes pagos ou auto-merge. Atualize a documentação junto com o código.
+
+## Contatos
+
+Use o endereço de suporte definido em `shared/seo.ts` e siga [docs/contacts.md](docs/contacts.md). Confira também o HTML de autenticação ao mudar o endereço.

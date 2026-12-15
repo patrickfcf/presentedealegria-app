@@ -87,3 +87,40 @@ it("recognizes an existing leader entry preference with the new official name", 
   ).toBeVisible();
   expect(screen.queryByText("Diretor de célula")).not.toBeInTheDocument();
 });
+it("opens support and uses the same public address for the action and copy", async () => {
+  history.replaceState({}, "", "/support/");
+  render(<App />);
+  const email = "suporte@presentedealegria.app";
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  const clipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+  try {
+    expect(
+      screen.getByRole("link", { name: "Falar com o suporte" }),
+    ).toHaveAttribute("href", `mailto:${email}?subject=Suporte%20ao%20aplicativo`);
+    screen.getByRole("button", { name: "Copiar e-mail" }).click();
+    expect(await screen.findByText("E-mail copiado.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith(email);
+  } finally {
+    if (clipboard) Object.defineProperty(navigator, "clipboard", clipboard);
+    else Reflect.deleteProperty(navigator, "clipboard");
+  }
+});
+it.each(["/privacy/", "/#/privacidade"])(
+  "keeps the privacy page accessible at %s",
+  (url) => {
+    history.replaceState({}, "", url);
+    render(<App />);
+    expect(screen.getByText("Seus dados, com cuidado.")).toBeVisible();
+  },
+);
+it("prepares an account request without deleting anything", () => {
+  history.replaceState({}, "", "/delete-account/");
+  render(<App />);
+  expect(
+    screen.getByRole("link", { name: "Solicitar por e-mail" }).getAttribute("href"),
+  ).toMatch(/^mailto:suporte@presentedealegria\.app\?subject=/);
+});
